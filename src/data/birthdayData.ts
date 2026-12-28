@@ -1,8 +1,8 @@
 export const MEDIA_ASSETS = {
-  audio: '/assets/aistudio/audio_1fbb5746.m4a',
-  photo1: '/assets/aistudio/photo1_17a2c6c1.jpg',
-  photo2: '/assets/aistudio/photo2_3e2a9a17.jpg',
-  photo3: '/assets/aistudio/photo3_b7b586d3.jpg',
+  audio: './assets/aistudio/audio_1fbb5746.m4a',
+  photo1: './assets/aistudio/photo1_17a2c6c1.jpg',
+  photo2: './assets/aistudio/photo2_3e2a9a17.jpg',
+  photo3: './assets/aistudio/photo3_b7b586d3.jpg',
 } as const;
 
 export const STORAGE_KEYS = {
