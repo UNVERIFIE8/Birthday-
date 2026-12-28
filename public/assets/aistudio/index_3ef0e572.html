@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>🎉 হামজার 18তম বার্থডে ফান-বক্স! — 28 ডিসেম্বর 2026</title>
+  <meta name="description" content="হামজার 18তম জন্মদিনে দারুণ মজার গেম, গিফট হুইল, স্ক্র্যাচ কার্ড, কেক, কাস্টম অডিও ও ভালোবাসার দোয়া!">
+  <meta property="og:title" content="🎉 হ্যাপি 18তম বার্থডে, হামজা!">
+  <meta property="og:description" content="একটা কালারফুল গিফট বক্স সারপ্রাইজ অপেক্ষা করছে — খুলে দেখো!">
+  <meta name="theme-color" content="#FF6B6B">
+
+  <!-- Playful rounded Bangla, crisp Arabic & bouncy English fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+Da+2:wght@500;600;700;800&family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+  <!-- Live Confetti & Celebration Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating tappable party balloons layer -->
+  <div id="floatingBalloons" class="floating-balloons" aria-label="বেলুন পপ করার মজার অংশ"></div>
+
+  <!-- Animated pastel party background blobs -->
+  <div class="party-bg" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="blob blob-4"></span>
+  </div>
+
+  <!-- =================================================================
+       1. OPENING SURPRISE: 3D ANIMATED GIFT BOX UNWRAP
+       ================================================================= -->
+  <section id="giftOverlay" class="gift-overlay" aria-label="গিফট বক্স খোলার সারপ্রাইজ">
+    <div class="gift-bg-sparkles" aria-hidden="true">
+      <span>✦</span><span>🎉</span><span>★</span><span>✨</span><span>🎈</span><span>✦</span><span>🎊</span><span>★</span>
+    </div>
+
+    <div class="gift-stage-card">
+      <div class="bunting-mini" aria-hidden="true">
+        <span style="--c:#FF6B6B"></span>
+        <span style="--c:#FFC93C"></span>
+        <span style="--c:#06B694"></span>
+        <span style="--c:#7C5CFF"></span>
+        <span style="--c:#38BDF8"></span>
+        <span style="--c:#FF9E44"></span>
+        <span style="--c:#EC4899"></span>
+      </div>
+
+      <span class="gift-date-tag"><span class="font-en">28</span> ডিসেম্বর <span class="font-en">2026</span> · লেভেল <span class="font-en">18</span> আনলকড!</span>
+      <h1 class="gift-overlay-title">
+        হেই <span class="rainbow-text">হামজা!</span> 🎉<br>
+        তোমার জন্য একটা দারুণ সারপ্রাইজ!
+      </h1>
+      <p class="gift-overlay-sub" id="giftStepText">প্রথমে গিফট বক্সের ফিতাটা খুলে ফেলো (<span class="font-en">1/2</span>)</p>
+
+      <!-- Interactive 3D Gift Box -->
+      <button id="giftBoxBtn" class="gift-box-btn" type="button" aria-label="গিফট বক্সে ট্যাপ করে খুলুন">
+        <div class="gift-glow" aria-hidden="true"></div>
+        <div class="gift-box" id="giftBox" aria-hidden="true">
+          <!-- Lid -->
+          <div class="gift-lid">
+            <div class="gift-bow">
+              <span class="bow-loop left"></span>
+              <span class="bow-loop right"></span>
+              <span class="bow-knot"></span>
+            </div>
+            <div class="lid-band"></div>
+          </div>
+          <!-- Pop-up badge inside box -->
+          <div class="gift-popup">
+            <span class="popup-emoji">🎂</span>
+            <span class="popup-num font-en">18!</span>
+          </div>
+          <!-- Base -->
+          <div class="gift-body">
+            <div class="body-band-v"></div>
+            <div class="body-band-h"></div>
+            <div class="gift-tag-sticker">FOR HAMJA</div>
+          </div>
+        </div>
+        <span class="gift-tap-pill" id="giftTapPill">
+          <span class="tap-bounce" aria-hidden="true">👇</span>
+          <span id="giftTapLabel">ট্যাপ করে ফিতা খোলো!</span>
+        </span>
+      </button>
+
+      <div class="gift-step-dots" aria-hidden="true">
+        <span id="stepDot1" class="step-dot active"></span>
+        <span id="stepDot2" class="step-dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       2. COLORFUL STICKY TOP BAR
+       ================================================================= -->
+  <header class="top-bar" id="topBar">
+    <a href="#hero" class="brand-pill">
+      <span class="brand-emoji" aria-hidden="true">🎁</span>
+      <span class="brand-text">হামজা <span class="badge-18 font-en">18</span></span>
+    </a>
+
+    <div class="top-right">
+      <button id="balloonCounterPill" class="score-pill" type="button" title="আরও বেলুন ছাড়ো!" aria-label="পপ করা বেলুন সংখ্যা">
+        <span>🎈</span>
+        <span id="popCountText" class="font-en">0</span>
+      </button>
+      <button id="sfxToggleBtn" class="round-icon-btn" type="button" title="সাউন্ড ইফেক্ট অন/অফ" aria-label="পপ সাউন্ড চালু বা বন্ধ করুন">
+        <span id="sfxIcon">🔊</span>
+      </button>
+      <button id="replayGiftBtn" class="round-icon-btn" type="button" title="গিফট বক্স আবার খোলো" aria-label="গিফট বক্স আবার খুলুন">
+        <span>🎁</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-content">
+
+    <!-- Festive Bunting Flags -->
+    <div class="hero-bunting" aria-hidden="true">
+      <span class="flag" style="--fc:#FF6B6B;--d:0s"></span>
+      <span class="flag" style="--fc:#FFC93C;--d:.1s"></span>
+      <span class="flag" style="--fc:#06B694;--d:.2s"></span>
+      <span class="flag" style="--fc:#7C5CFF;--d:.3s"></span>
+      <span class="flag" style="--fc:#38BDF8;--d:.4s"></span>
+      <span class="flag" style="--fc:#FF9E44;--d:.5s"></span>
+      <span class="flag" style="--fc:#EC4899;--d:.6s"></span>
+      <span class="flag" style="--fc:#10B981;--d:.7s"></span>
+      <span class="flag" style="--fc:#F59E0B;--d:.8s"></span>
+      <span class="flag" style="--fc:#6366F1;--d:.9s"></span>
+      <span class="flag" style="--fc:#FB7185;--d:1s"></span>
+    </div>
+
+    <!-- ===============================================================
+         3. HERO CELEBRATION + SPINNING VINYL CUSTOM AUDIO PLAYER
+         =============================================================== -->
+    <section id="hero" class="hero section-wrap">
+      <div class="hero-chip-row bounce-in">
+        <span class="party-chip chip-sun">📅 <span class="font-en">28</span> ডিসেম্বর <span class="font-en">2026</span></span>
+        <span class="party-chip chip-mint">🤲 বারাকাল্লাহু ফীক</span>
+        <span class="party-chip chip-violet">🚀 লেভেল <span class="font-en">18</span>!</span>
+      </div>
+
+      <h1 class="hero-title bounce-in">
+        হ্যাপি <span class="num-pop font-en">18<sup>th</sup></span> বার্থডে<br>
+        <span class="rainbow-name">হামজা!</span> <span class="wiggle-emoji" aria-hidden="true">🥳</span>
+      </h1>
+
+      <p class="hero-sub bounce-in">
+        অফিশিয়ালি <strong class="font-en">18</strong> বছর কমপ্লিট! আজ কোনো বোরিং শুভেচ্ছা না — তোমার জন্য সাজানো আছে <strong>স্পেশাল অডিও</strong>, <strong>মজার কেক</strong>, <strong>গিফট হুইল</strong>, <strong>স্ক্র্যাচ কার্ড</strong> আর অন্তর থেকে করা <strong>সুন্দর দোয়া</strong>!
+      </p>
+
+      <!-- Fun Level-18 Stats Ribbon -->
+      <div class="stats-strip reveal">
+        <div class="stat-sticker s-coral">
+          <span class="stat-big font-en" id="statYears">18</span>
+          <span class="stat-lbl">বছর (লেভেল <span class="font-en">18</span>!)</span>
+        </div>
+        <div class="stat-sticker s-violet">
+          <span class="stat-big font-en" id="statMonths">216</span>
+          <span class="stat-lbl">মাস পার!</span>
+        </div>
+        <div class="stat-sticker s-teal">
+          <span class="stat-big font-en" id="statDays">6,574</span>
+          <span class="stat-lbl">দিন সুপার কুল!</span>
+        </div>
+      </div>
+
+      <!-- Quick Jump Fun Pills -->
+      <div class="quick-nav reveal">
+        <a href="#audioCard" class="q-pill qp-audio">🎧 অডিও শোনো</a>
+        <a href="#cakeSection" class="q-pill qp-cake">🎂 কেক ও মোমবাতি</a>
+        <a href="#wheelSection" class="q-pill qp-wheel">🎡 গিফট হুইল</a>
+        <a href="#scratchSection" class="q-pill qp-scratch">🪙 স্ক্র্যাচ কার্ড</a>
+        <a href="#duaSection" class="q-pill qp-dua">🤲 <span class="font-en">18</span>টি দোয়া</a>
+      </div>
+
+      <!-- COLORFUL SPINNING-VINYL CUSTOM AUDIO PLAYER -->
+      <div class="boombox-card reveal" id="audioCard">
+        <div class="boombox-top">
+          <span class="bb-badge">🎧 তোমার জন্য স্পেশাল অডিও</span>
+          <span class="bb-status" id="audioStatusChip">ট্যাপ করে চালাও!</span>
+        </div>
+
+        <div class="boombox-body">
+          <!-- Spinning colorful Vinyl Record featuring Hamja's photo -->
+          <div class="vinyl-wrap" id="vinylDisc" aria-hidden="true">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-label">
+              <img class="vinyl-photo" src="photo1.jpg" alt="হামজা">
+            </div>
+            <div class="vinyl-hole"></div>
+          </div>
+
+          <!-- Track Info & Controls -->
+          <div class="bb-info">
+            <h2 class="bb-title">হামজার জন্য স্পেশাল অডিও বার্তা</h2>
+            <p class="bb-subtitle">নিচের প্লে বাটনে ট্যাপ করলেই অডিওটা বাজবে!</p>
+
+            <!-- Dancing Equalizer -->
+            <div class="eq-bars" id="waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+
+            <!-- Controls -->
+            <div class="bb-controls">
+              <button id="audioRewindBtn" class="bb-side-btn" type="button" title="10 সেকেন্ড পেছনে" aria-label="10 সেকেন্ড পেছনে">⏪</button>
+              <button id="mainPlayBtn" class="bb-play-btn" type="button" aria-label="অডিও প্লে করুন" aria-pressed="false">
+                <span class="play-ring" aria-hidden="true"></span>
+                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l10.5-6.5L8 5.5z"/>
+                </svg>
+                <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6.5" y="5" width="4" height="14" rx="1.2"/>
+                  <rect x="13.5" y="5" width="4" height="14" rx="1.2"/>
+                </svg>
+              </button>
+              <button id="audioRestartBtn" class="bb-side-btn" type="button" title="শুরু থেকে" aria-label="শুরু থেকে চালান">⏮</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seek Bar -->
+        <div class="bb-progress">
+          <span id="audioCurrentTime" class="bb-time font-en">00:00</span>
+          <input id="audioSeekBar" class="bb-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="অডিও পজিশন">
+          <span id="audioDuration" class="bb-time font-en">00:00</span>
+        </div>
+
+        <audio id="customAudio" preload="auto" src="audio.m4a"></audio>
+      </div>
+
+      <!-- Mini Action Bar: Instant Confetti + Spawn Balloons -->
+      <div class="fun-trigger-bar reveal">
+        <button id="heroConfettiBtn" class="fun-pill-btn btn-coral" type="button">🎊 কনফেটি ব্লাস্ট!</button>
+        <button id="spawnBalloonsBtn" class="fun-pill-btn btn-violet" type="button">🎈 আরও বেলুন ছাড়ো!</button>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         4. INTERACTIVE BIRTHDAY CAKE (BLOW CANDLES & WISH!)
+         =============================================================== -->
+    <section id="cakeSection" class="section-wrap">
+      <div class="sec-head reveal">
+        <span class="sec-badge sb-coral">🎂 বার্থডে কেক টাইম</span>
+        <h2 class="sec-title">মোমবাতি নিভাও আর উইশ করো!</h2>
+        <p class="sec-desc">মোমবাতির আগুনে ট্যাপ করে অথবা নিচের বাটনে চেপে ফুঁ দিয়ে নিভিয়ে দাও!</p>
+      </div>
+
+      <div class="cake-card reveal">
+        <div class="cake-stage" id="cakeStage">
+          <!-- Candles ("1" and "8"!) -->
+          <div class="candles-row" aria-label="18 এর মোমবাতি">
+            <button type="button" class="candle-btn" data-candle="0" aria-label="প্রথম মোমবাতি নিভান">
+              <span class="flame" aria-hidden="true"></span>
+              <span class="smoke" aria-hidden="true"></span>
+              <span class="candle-stick c-coral font-en">1</span>
+            </button>
+            <button type="button" class="candle-btn" data-candle="1" aria-label="মাঝের মোমবাতি নিভান">
+              <span class="flame" aria-hidden="true"></span>
+              <span class="smoke" aria-hidden="true"></span>
+              <span class="candle-stick c-mini"></span>
+            </button>
+            <button type="button" class="candle-btn" data-candle="2" aria-label="দ্বিতীয় মোমবাতি নিভান">
+              <span class="flame" aria-hidden="true"></span>
+              <span class="smoke" aria-hidden="true"></span>
+              <span class="candle-stick c-violet font-en">8</span>
+            </button>
+          </div>
+
+          <!-- Layered Cute Illustrated Cake -->
+          <div class="cake-body-wrap" id="cakeBody">
+            <div class="cake-top-tier">
+              <div class="frosting-drip drip-top"></div>
+              <div class="sprinkles">
+                <i style="--x:18%;--y:58%;--sc:#FFC93C;--r:20deg"></i>
+                <i style="--x:36%;--y:70%;--sc:#06B694;--r:-35deg"></i>
+                <i style="--x:54%;--y:60%;--sc:#7C5CFF;--r:50deg"></i>
+                <i style="--x:72%;--y:68%;--sc:#FF6B6B;--r:-18deg"></i>
+                <i style="--x:84%;--y:56%;--sc:#38BDF8;--r:35deg"></i>
+              </div>
+              <span class="cake-smile" aria-hidden="true">• ‿ •</span>
+            </div>
+            <div class="cake-bottom-tier">
+              <div class="frosting-drip drip-bottom"></div>
+              <span class="cake-label font-en">HAMJA · 18</span>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <!-- Cake Message Pop -->
+          <div class="cake-wish-pop hidden" id="cakeWishPop">
+            <span>🎉 ইয়েই! মাশাআল্লাহ!</span>
+            <p>আল্লাহ তোমার মনের সব নেক ও সুন্দর আশা পূরণ করুন, হামজা! আমীন! 🤲</p>
+          </div>
+        </div>
+
+        <div class="cake-actions">
+          <button id="blowAllBtn" class="fun-pill-btn btn-coral" type="button">💨 ফুঁ দিয়ে সব নিভাও!</button>
+          <button id="relightBtn" class="fun-pill-btn btn-soft hidden" type="button">🔥 আবার জ্বালাও</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         5. SPIN THE GIFT WHEEL! (ভাগ্যের চাকা)
+         =============================================================== -->
+    <section id="wheelSection" class="section-wrap">
+      <div class="sec-head reveal">
+        <span class="sec-badge sb-violet">🎡 সারপ্রাইজ গিফট হুইল</span>
+        <h2 class="sec-title">চাকা ঘোরাও, গিফট জিতো!</h2>
+        <p class="sec-desc">একটা স্পিন দাও — যেটা পড়বে তার স্ক্রিনশট রেখে দিও প্রমাণ হিসেবে! 😄</p>
+      </div>
+
+      <div class="wheel-card reveal">
+        <div class="wheel-container">
+          <div class="wheel-pointer" aria-hidden="true">▼</div>
+          <div class="wheel-ring">
+            <div class="wheel-disc" id="wheelDisc">
+              <!-- Slice labels placed dynamically via JS -->
+            </div>
+            <button id="wheelCenterBtn" class="wheel-center-btn" type="button" aria-label="চাকা ঘোরান">
+              <span>ঘোরাও!</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="spinWheelBtn" class="fun-pill-btn btn-violet btn-lg" type="button">
+          🎲 স্পিন করো!
+        </button>
+
+        <div id="wheelResult" class="wheel-result hidden" aria-live="polite">
+          <span class="res-emoji" id="wheelResEmoji">🎉</span>
+          <h3 id="wheelResTitle">তোমার গিফট!</h3>
+          <p id="wheelResNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         6. REAL SCRATCH-OFF SURPRISE CARDS
+         =============================================================== -->
+    <section id="scratchSection" class="section-wrap">
+      <div class="sec-head reveal">
+        <span class="sec-badge sb-sun">🪙 স্ক্র্যাচ কার্ড সারপ্রাইজ</span>
+        <h2 class="sec-title">আঙুল দিয়ে ঘষে দেখো!</h2>
+        <p class="sec-desc">তিনটা আলাদা কার্ড — প্রতিটার নিচে একটা মজার ট্রিট/গিফট/দোয়া লুকিয়ে আছে</p>
+      </div>
+
+      <div class="scratch-tabs reveal" role="tablist" aria-label="স্ক্র্যাচ কার্ড নির্বাচন">
+        <button class="sc-tab active" type="button" data-sc-idx="0">🎁 কার্ড <span class="font-en">1</span></button>
+        <button class="sc-tab" type="button" data-sc-idx="1">💬 কার্ড <span class="font-en">2</span></button>
+        <button class="sc-tab" type="button" data-sc-idx="2">🤲 কার্ড <span class="font-en">3</span></button>
+      </div>
+
+      <div class="scratch-card-wrap reveal">
+        <div class="scratch-box" id="scratchBox">
+          <div class="scratch-under" id="scratchUnder">
+            <span class="sc-emoji" id="scEmoji">🍛</span>
+            <h3 id="scTitle">1টা স্পেশাল বিরিয়ানি ট্রিট!</h3>
+            <p id="scNote">এই কার্ডের স্ক্রিনশট দেখালেই ভাইয়ার পক্ষ থেকে ট্রিট কনফার্ম! 😄</p>
+          </div>
+          <canvas id="scratchCanvas" class="scratch-canvas" aria-label="ঘষে সারপ্রাইজ দেখার ক্যানভাস"></canvas>
+        </div>
+        <div class="scratch-footer">
+          <span class="sc-pct" id="scPct">ঘষা হয়েছে: 0%</span>
+          <button id="scRevealAllBtn" class="mini-pill-btn" type="button">একবারে খোলো ✨</button>
+          <button id="scResetBtn" class="mini-pill-btn" type="button">আবার ঢাকো ↺</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         7. PLAYFUL 18TH BIRTHDAY FUN QUIZ
+         =============================================================== -->
+    <section id="quizSection" class="section-wrap">
+      <div class="sec-head reveal">
+        <span class="sec-badge sb-sky">😄 মজার বার্থডে কুইজ</span>
+        <h2 class="sec-title"><span class="font-en">18</span> বছরে হামজার ভাইব চেক!</h2>
+        <p class="sec-desc">কোনো ভুল উত্তর নেই — শুধু মজা করে ট্যাপ করো!</p>
+      </div>
+
+      <div class="quiz-card reveal" id="quizCard">
+        <!-- Rendered dynamically by js/app.js -->
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         8. POLAROID STICKER MEMORY WALL (HAMJA'S PHOTOS)
+         =============================================================== -->
+    <section id="memoriesSection" class="section-wrap">
+      <div class="sec-head reveal">
+        <span class="sec-badge sb-pink">📸 পোলারয়েড স্মৃতি ওয়াল</span>
+        <h2 class="sec-title">হামজার সেরা মুহূর্তগুলো</h2>
+        <p class="sec-desc">যেকোনো ছবিতে ট্যাপ করে বড় করে দেখো! ✨</p>
+      </div>
+
+      <div class="polaroid-grid reveal">
+        <figure class="polaroid p-rot-1">
+          <span class="washi washi-pink" aria-hidden="true"></span>
+          <button class="polaroid-frame" type="button" data-slot="1" aria-label="সুপারস্টার হামজার ছবি বড় করে দেখুন">
+            <img class="polaroid-img pos-1" data-slot-img="1" src="photo1.jpg" alt="সুপারস্টার হামজা">
+          </button>
+          <figcaption class="polaroid-cap" id="caption1">সুপারস্টার হামজা ⭐</figcaption>
+        </figure>
+
+        <figure class="polaroid p-rot-2">
+          <span class="washi washi-mint" aria-hidden="true"></span>
+          <button class="polaroid-frame" type="button" data-slot="2" aria-label="সেরা স্মৃতির ছবি বড় করে দেখুন">
+            <img class="polaroid-img pos-2" data-slot-img="2" src="photo2.jpg" alt="সেরা স্মৃতির পাতা">
+          </button>
+          <figcaption class="polaroid-cap" id="caption2">সেরা স্মৃতির পাতা 💛</figcaption>
+        </figure>
+
+        <figure class="polaroid p-rot-3">
+          <span class="washi washi-sun" aria-hidden="true"></span>
+          <button class="polaroid-frame" type="button" data-slot="3" aria-label="লেভেল 18 ভাইবস ছবি বড় করে দেখুন">
+            <img class="polaroid-img pos-3" data-slot-img="3" src="photo3.jpg" alt="লেভেল 18 ভাইবস">
+          </button>
+          <figcaption class="polaroid-cap" id="caption3">লেভেল <span class="font-en">18</span> ভাইবস 🚀</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         9. FUN & HEARTFELT BROTHER'S LETTER
+         =============================================================== -->
+    <section id="letterSection" class="section-wrap">
+      <div class="sec-head reveal">
+        <span class="sec-badge sb-sun">💌 ভাইয়ের স্পেশাল চিঠি</span>
+        <h2 class="sec-title">একটু মজা, অনেক ভালোবাসা!</h2>
+        <p class="sec-desc">তোমার জন্য মন থেকে লেখা কয়েকটি কথা 💛</p>
+      </div>
+
+      <article class="scrap-letter reveal">
+        <span class="tape-strip tape-l" aria-hidden="true"></span>
+        <span class="tape-strip tape-r" aria-hidden="true"></span>
+        <span class="letter-sticker font-en" aria-hidden="true">BEST BRO!</span>
+
+        <div class="letter-top-row">
+          <span class="letter-hi">💌 হেই বার্থডে বয়!</span>
+          <span class="letter-date-pill"><span class="font-en">28</span> ডিসেম্বর <span class="font-en">2026</span></span>
+        </div>
+
+        <h3 class="letter-salutation">প্রিয় ছোট ভাই হামজা,</h3>
+        <div class="letter-body" id="letterBody"></div>
+
+        <div class="letter-bottom">
+          <div>
+            <span class="letter-closing">অনেক মজা, ভালোবাসা ও দোয়াসহ,</span>
+            <p class="letter-sender">তোমার ভালোবাসার ভাই</p>
+          </div>
+          <span class="letter-badge-18 font-en">18!</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===============================================================
+         10. WARM & BRIGHT ISLAMIC BLESSING & 18 DU'AS CORNER
+         =============================================================== -->
+    <section id="duaSection" class="section-wrap">
+      <div class="sec-head reveal">
+        <span class="sec-badge sb-mint">🤲 দোয়া ও বরকতের কর্নার</span>
+        <h2 class="sec-title">মজার সাথে আন্তরিক দোয়াও রইল</h2>
+        <p class="sec-desc">সব আনন্দ-উল্লাসের মাঝে সবচেয়ে সুন্দর উপহার হলো ভালোবাসার দোয়া ✨</p>
+      </div>
+
+      <!-- Featured Bright Mint-Gold Islamic Wish Card -->
+      <article class="dua-hero-card reveal">
+        <span class="dua-hero-tag">ইসলামী জন্মদিনের মূল দোয়া</span>
+        <p class="dua-hero-ar arabic" lang="ar" dir="rtl">
+          بَارَكَ اللَّهُ فِي عُمُرِكَ وَرَزَقَكَ الصِّحَّةَ وَالْعَافِيَةَ وَالْهِدَايَةَ
+        </p>
+        <p class="dua-hero-pron">বারাকাল্লাহু ফী উমুরিকা ওয়া রাযাকাকাস-সিহহাতা ওয়াল-আফিয়াতা ওয়াল-হিদায়াহ।</p>
+        <p class="dua-hero-bn">
+          “আল্লাহ তোমার হায়াতে বরকত দান করুন এবং তোমাকে সুস্বাস্থ্য, প্রশান্তি ও সঠিক হেদায়েত দান করুন — আমীন!”
+        </p>
+
+        <!-- Compact Rotating Quote Pill -->
+        <div class="mini-quote-box" id="quoteBox">
+          <p class="mq-ar arabic" id="mqArabic" lang="ar" dir="rtl"></p>
+          <p class="mq-text" id="mqText"></p>
+          <div class="mq-nav">
+            <button id="prevQuoteBtn" class="mq-btn" type="button" aria-label="আগের উদ্ধৃতি">←</button>
+            <span class="mq-src" id="mqSource"></span>
+            <button id="nextQuoteBtn" class="mq-btn" type="button" aria-label="পরের উদ্ধৃতি">→</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Colorful Progress Pill for 18 Du'as -->
+      <div class="dua-progress-pill reveal">
+        <div class="dp-left">
+          <span class="dp-emoji">✨</span>
+          <div>
+            <strong id="duaProgressTitle"><span class="font-en">18</span>টি দোয়ার গিফট কার্ড</strong>
+            <p id="duaProgressSub">ট্যাপ করে দোয়া পড়ো আর ‘আমীন’ বলো</p>
+          </div>
+        </div>
+        <div class="dp-bar-wrap">
+          <div class="dp-bar"><div class="dp-fill" id="duaBarFill"></div></div>
+          <span class="dp-count font-en" id="duaBarText">0/18</span>
+        </div>
+        <button id="openNextDuaBtn" class="mini-pill-btn pill-mint" type="button">পরেরটি খোলো</button>
+      </div>
+
+      <!-- 18 Colorful Candy-Pastel Du'a Gift Tiles -->
+      <div class="duas-grid reveal" id="duasGrid"></div>
+
+      <!-- Unlocked Banner -->
+      <div id="allDoneBanner" class="all-done-card hidden" aria-live="polite">
+        <span class="done-emoji">🌟🤲🎉</span>
+        <h3>মাশাআল্লাহ! <span class="font-en">18</span>টি দোয়াই সম্পন্ন!</h3>
+        <p>আল্লাহ তোমার প্রতিটি নেক আশা কবুল করুন এবং <span class="font-en">18</span> বছরের এই নতুন অধ্যায়কে আনন্দ ও বরকতে ভরিয়ে দিন। আমীন!</p>
+        <button id="celebrateDoneBtn" class="fun-pill-btn btn-coral" type="button">🎊 সেলিব্রেট করো!</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================
+       11. JOYFUL CLOSING PARTY FOOTER
+       ================================================================= -->
+  <footer class="party-footer">
+    <div class="footer-inner reveal">
+      <div class="footer-emojis" aria-hidden="true">🎉 🎂 🎁 🎈 🤲</div>
+      <h2 class="footer-title">হ্যাপি <span class="font-en">18</span>তম বার্থডে, হামজা!</h2>
+      <p class="footer-sub">হাসি, আনন্দ, সফলতা আর আল্লাহর রহমতে ভরে থাকুক তোমার প্রতিটি দিন — <span class="font-en">28</span> ডিসেম্বর <span class="font-en">2026</span></p>
+
+      <div class="footer-btns">
+        <button id="footerConfettiBtn" class="fun-pill-btn btn-sun" type="button">🎊 কনফেটি ব্লাস্ট!</button>
+        <button id="footerReplayBtn" class="fun-pill-btn btn-outline-light" type="button">🎁 গিফট আবার খোলো</button>
+      </div>
+
+      <p class="footer-credit">ভালোবাসা, মজা ও আন্তরিক দোয়া দিয়ে বানানো 💛</p>
+    </div>
+  </footer>
+
+  <!-- Floating Mini Audio Player -->
+  <div id="miniPlayer" class="mini-player" aria-label="মিনি অডিও প্লেয়ার">
+    <button id="miniPlayBtn" class="mini-play-btn" type="button" aria-label="অডিও প্লে বা পজ করুন">
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.5v13l10.5-6.5L8 5.5z"/>
+      </svg>
+      <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="6.5" y="5" width="4" height="14" rx="1.2"/>
+        <rect x="13.5" y="5" width="4" height="14" rx="1.2"/>
+      </svg>
+    </button>
+    <div class="mini-meta">
+      <span class="mini-title">হামজার স্পেশাল অডিও</span>
+      <span id="miniTime" class="mini-time font-en">00:00</span>
+    </div>
+    <span class="mini-eq" id="miniBars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+
+  <!-- =================================================================
+       12. DU'A DETAIL MODAL
+       ================================================================= -->
+  <div id="duaModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalDuaTitle">
+    <div class="modal-card">
+      <button id="closeDuaModalBtn" class="modal-close" type="button" aria-label="বন্ধ করুন">✕</button>
+      <div class="modal-chips">
+        <span class="mc-num" id="modalDuaNum">দোয়া 1</span>
+        <span class="mc-cat" id="modalDuaCat">কুরআনের দোয়া</span>
+      </div>
+      <h3 id="modalDuaTitle" class="modal-title"></h3>
+      <div class="modal-ar-box">
+        <p id="modalDuaArabic" class="modal-ar arabic" lang="ar" dir="rtl"></p>
+      </div>
+      <p id="modalDuaPronounce" class="modal-pron"></p>
+      <p id="modalDuaMeaning" class="modal-mean"></p>
+      <p id="modalDuaRef" class="modal-ref"></p>
+      <div id="modalDuaNote" class="modal-note"></div>
+
+      <div class="modal-actions">
+        <button id="modalPrevBtn" class="modal-nav" type="button">← আগে</button>
+        <button id="modalAmeenBtn" class="ameen-btn" type="button">
+          <span id="modalAmeenText">আমীন বলুন ✦</span>
+        </button>
+        <button id="modalNextBtn" class="modal-nav" type="button">পরে →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Photo Lightbox -->
+  <div id="photoLightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="ছবির বড় ভিউ">
+    <div class="lightbox-wrap">
+      <button id="closeLightboxBtn" class="modal-close lb-close" type="button" aria-label="বন্ধ করুন">✕</button>
+      <img id="lightboxImg" class="lb-img" alt="স্মৃতির ছবি">
+      <p id="lightboxCaption" class="lb-cap"></p>
+    </div>
+  </div>
+
+  <!-- Inline Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
